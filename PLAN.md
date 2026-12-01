@@ -197,7 +197,7 @@
 | المرحلة | الحالة | التاريخ | ملاحظات |
 |---|---|---|---|
 | التجهيز | مكتمل | 2026-12-01 | أُنشئ مشروع C++ ‏`SoulsBoss` وملف الخطة. ثُبّت Visual Studio 2026 Community 18.12 (MSVC 14.50.35740 و Windows SDK 22621). البناء الأول نجح في 174 ثانية، وفُتح المشروع في المحرر (زمن الإقلاع الأول 123 ثانية). أضاف المستخدم أصول القسم 3.1 إلى مكتبته في Fab، وأُضيفت شخصيات Paragon الأربع إلى المشروع وتأكد وجودها: `/Game/ParagonGreystone` (168 ملف حركة)، `/Game/ParagonKwang` (195)، `/Game/ParagonSevarog` (157)، `/Game/ParagonGrux` (121)، بمجموع 8.75 جيجابايت. ملاحظة: السجل يعرض عند الإقلاع خطأ `GameFeatureData` من إعدادات Asset Manager، وهو موجود في المشروع القديم أيضاً ولم يُعالج |
-| M0 | لم يبدأ | | |
+| M0 | مكتمل | 2026-12-01 | البناء نجح (`Result: Succeeded` في 8.72 ثانية)، المحرر يفتح، واتصال MCP تحقق بعد إضافة `DefaultEditorPerProjectUserSettings.ini`. فُعّل Python remote execution وأُضيفت `tools/remote_exec.py`. وُثّقت القدرات في `SoulsBoss/docs/mcp-capabilities.md`. طريقة تسجيل الفيديو الثابتة في `SoulsBoss/docs/video-recording.md`، ونجح اختبار PIE ‏`reviews/M0/pie_recording_smoke_test.mp4` |
 | M1 | لم يبدأ | | |
 | M2 | لم يبدأ | | |
 | M3 | لم يبدأ | | |
