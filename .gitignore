@@ -1,0 +1,12 @@
+SoulsBoss/Binaries/
+SoulsBoss/Intermediate/
+SoulsBoss/Saved/
+SoulsBoss/DerivedDataCache/
+SoulsBoss/.vs/
+SoulsBoss/*.sln
+SoulsBoss/*.slnx
+reviews/
+__pycache__/
+*.pyc
+# Fab/Paragon packs are re-downloadable; see PLAN.md section 3.1
+SoulsBoss/Content/Paragon*/
