@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\lolsa\myGame\new-project\SoulsBoss\tools\remote_exec.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\lolsa\myGame\new-project\SoulsBoss\tools\remote_exec.py", line 77, in main
+    result = run(session, abspath, exec_mode=re.MODE_EXEC_FILE)
+  File "C:\Users\lolsa\myGame\new-project\SoulsBoss\tools\remote_exec.py", line 55, in run
+    return session.run_command(command, unattended=True, exec_mode=mode, raise_on_failure=raise_on_failure)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\PythonScriptPlugin\Content\Python\remote_execution.py", line 126, in run_command
+    raise RuntimeError('Remote Python Command failed! {0}'.format(data['result']))
+RuntimeError: Remote Python Command failed! Traceback (most recent call last):
+
+  File "C:/Users/lolsa/myGame/new-project/SoulsBoss/tools/ue/build_m2_corner.py", line 165, in <module>
+    les.set_level_viewport_camera_info(vec(430,430,170),rot(-12,45,0))
+
+TypeError: set_level_viewport_camera_info() required argument 'viewport_config_key' (pos 3) not found
+
