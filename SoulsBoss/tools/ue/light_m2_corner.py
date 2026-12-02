@@ -9,7 +9,7 @@ import os
 import unreal
 
 MAP = '/Game/SoulsBoss/Maps/L_M2_BeautySlice'
-FINAL_STEP = 7
+FINAL_STEP = 11
 _override = os.path.join(unreal.Paths.project_saved_dir(), 'm2_light_step.txt')
 STEP = int(open(_override).read().strip()) if os.path.exists(_override) else FINAL_STEP
 
@@ -118,6 +118,50 @@ if STEP >= 7:
         setp(wc, intensity_units=unreal.LightUnits.CANDELAS, intensity=150.0, attenuation_radius=2200.0,
              inner_cone_angle=30.0, outer_cone_angle=60.0, cast_shadows=False, volumetric_scattering_intensity=0.0,
              light_color=C(140, 165, 230))
+        wc.set_mobility(unreal.ComponentMobility.MOVABLE)
+
+# Step 8: slightly brighter overall and warmer: fire back toward amber, moon closer to neutral silver.
+s = pp_actor.settings
+s.auto_exposure_bias = 0.4 if STEP >= 8 else 0.0
+pp_actor.set_editor_property('settings', s)
+if STEP >= 8:
+    for t in torches:
+        setp(t, light_color=C(255, 192, 140), intensity=5000.0)
+    setp(key, intensity=520.0, light_color=C(255, 160, 100))
+    setp(mc, light_color=C(185, 195, 225))
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label().startswith('M2L_FarWall_'):
+            setp(comp(a, unreal.SpotLightComponent), light_color=C(175, 180, 210))
+
+# Step 9 (needs expand_m2_corner.py): pack torches on the solid segments of the far walls give the depth
+# warm landmarks. Yaw follows the existing torches (wall normal +X -> 90, +Y -> 180). Middle segments hold arches.
+if STEP >= 9:
+    torch_cls = unreal.load_object(None, '/Game/MedievalDungeon/Blueprints/BP_Torch.BP_Torch')
+    for label, loc, yaw in (('East_A', V(2945, 300, 205), -90), ('East_B', V(2945, 2700, 205), -90),
+                            ('North_A', V(300, 2945, 205), 0), ('North_B', V(2700, 2945, 205), 0)):
+        t = eas.spawn_actor_from_object(torch_cls, loc, R(0, yaw), False)
+        t.set_actor_label('M2L_Torch_Far_' + label)
+        tc = comp(t, unreal.PointLightComponent)
+        setp(tc, intensity=4500.0, attenuation_radius=1000.0, volumetric_scattering_intensity=4.0, light_color=C(255, 192, 140))
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label().startswith('M2L_FarWall_'):
+            setp(comp(a, unreal.SpotLightComponent), intensity=90.0)
+
+# Step 10: visible moon shafts through the far-wall windows. The hall is enclosed now, so stronger volumetric
+# scattering no longer turns the open void into a flat blue wall.
+if STEP >= 10:
+    setp(mc, volumetric_scattering_intensity=5.0)
+    setp(fog, volumetric_fog_extinction_scale=3.0)
+
+# Step 11: two shadowed moon spots placed outside the nearest window pairs, so the window bars cut defined
+# shafts into the fog instead of a uniform haze.
+if STEP >= 11:
+    for label, loc, yaw in (('East', V(3350, 2100, 760), 180), ('North', V(2100, 3350, 760), -90)):
+        w = spawn(unreal.SpotLight, 'M2L_Window_Shaft_' + label, loc, R(-38, yaw))
+        wc = comp(w, unreal.SpotLightComponent)
+        setp(wc, intensity_units=unreal.LightUnits.CANDELAS, intensity=900.0, attenuation_radius=2600.0,
+             inner_cone_angle=8.0, outer_cone_angle=16.0, cast_shadows=True, volumetric_scattering_intensity=6.0,
+             light_color=C(185, 200, 235))
         wc.set_mobility(unreal.ComponentMobility.MOVABLE)
 
 print('applied step', STEP)
