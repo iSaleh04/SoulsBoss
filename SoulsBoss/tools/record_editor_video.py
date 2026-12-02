@@ -15,6 +15,10 @@ SWP_SHOWWINDOW = 0x0040
 
 def setup_user32():
     user32 = ctypes.windll.user32
+    try:
+        user32.SetProcessDPIAware()
+    except Exception:
+        pass
     user32.SetWindowPos.restype = wintypes.BOOL
     user32.SetWindowPos.argtypes = [
         wintypes.HWND, wintypes.HWND,
@@ -93,6 +97,13 @@ def clear_topmost(hwnd):
     setup_user32().SetWindowPos(hwnd, wintypes.HWND(-2), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW)
 
 
+def window_rect(hwnd):
+    rect = wintypes.RECT()
+    if not setup_user32().GetWindowRect(hwnd, ctypes.byref(rect)):
+        raise RuntimeError("GetWindowRect failed")
+    return rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output")
@@ -119,13 +130,17 @@ def main():
 
     try:
         focus_window(hwnd)
+        left, top, width, height = window_rect(hwnd)
         cmd = [
             args.ffmpeg,
             "-hide_banner",
             "-y",
             "-f", "gdigrab",
             "-framerate", str(args.fps),
-            "-i", f"title={exact_title}",
+            "-offset_x", str(left),
+            "-offset_y", str(top),
+            "-video_size", f"{width}x{height}",
+            "-i", "desktop",
             "-t", str(args.duration),
             "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",
             "-c:v", "libx264",
