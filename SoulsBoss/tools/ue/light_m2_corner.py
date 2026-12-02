@@ -9,7 +9,7 @@ import os
 import unreal
 
 MAP = '/Game/SoulsBoss/Maps/L_M2_BeautySlice'
-FINAL_STEP = 5
+FINAL_STEP = 7
 _override = os.path.join(unreal.Paths.project_saved_dir(), 'm2_light_step.txt')
 STEP = int(open(_override).read().strip()) if os.path.exists(_override) else FINAL_STEP
 
@@ -101,6 +101,24 @@ else:
 # Step 5: keep the open side of the hall dark; moon haze only near the light, not a flat blue wall.
 if STEP >= 5:
     setp(mc, volumetric_scattering_intensity=1.2)
+
+# Step 6: firelight closer to neutral so stone keeps its grey; warmth stays in the flames and the shrine.
+if STEP >= 6:
+    for t in torches:
+        setp(t, light_color=C(255, 205, 165), intensity=4000.0)
+    setp(key, intensity=420.0, light_color=C(255, 172, 120))
+
+# Step 7 (needs expand_m2_corner.py): the closed far walls are backlit by the moon, so a dim cool wash
+# stands in for moonlight bouncing off the floor. Shadowless to stay cheap.
+if STEP >= 7:
+    setp(mc, intensity=4.0)
+    for label, loc, yaw in (('M2L_FarWall_North_Wash', V(1500, 1700, 460), 90), ('M2L_FarWall_East_Wash', V(1700, 1500, 460), 0)):
+        w = spawn(unreal.SpotLight, label, loc, R(-18, yaw))
+        wc = comp(w, unreal.SpotLightComponent)
+        setp(wc, intensity_units=unreal.LightUnits.CANDELAS, intensity=150.0, attenuation_radius=2200.0,
+             inner_cone_angle=30.0, outer_cone_angle=60.0, cast_shadows=False, volumetric_scattering_intensity=0.0,
+             light_color=C(140, 165, 230))
+        wc.set_mobility(unreal.ComponentMobility.MOVABLE)
 
 print('applied step', STEP)
 print('save', les.save_current_level())
