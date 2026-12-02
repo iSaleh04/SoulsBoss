@@ -3,6 +3,14 @@
 مرجع البيانات التفصيلية: `docs/animation-inventory.md` و `docs/animation-inventory.json`.
 كل الحركات أدناه أصول Paragon الأصلية كما هي، بلا قص أو تعديل.
 
+## قرار المستخدم النهائي في M1
+
+- **اللاعب المختار:** Greystone.
+- **الزعيم المختار:** Sevarog.
+- **المراوغة:** dash قصير باستخدام حركات Paragon الاتجاهية مع i-frames، وليس roll/dodge خارجياً. لا حاجة في الخطة الحالية إلى إضافة Game Animation Sample من أجل المراوغة.
+
+يبقى الجدول أدناه وصفاً للجرد الكامل للمرشحين الأربعة؛ أما التنفيذ في M2 وما بعده فينطلق من Greystone وSevarog فقط.
+
 ## ملاحظة Root Motion
 
 - كل الحركات المفحوصة في الشخصيات الأربع تحمل `bEnableRootMotion=False`.
