@@ -1,0 +1,35 @@
+# key,value
+# M3 initial tuning for Greystone. Animation durations come from the original Paragon assets; fractions below are windows within those durations.
+MaxHealth,100
+MaxStamina,100
+StaminaRegenPerSecond,24
+StaminaRegenDelay,0.65
+LightAttackStaminaCostA,12
+LightAttackStaminaCostB,13
+LightAttackStaminaCostC,16
+LightAttackDamageA,18
+LightAttackDamageB,20
+LightAttackDamageC,26
+LightAttackHitStartFractionA,0.30
+LightAttackHitEndFractionA,0.52
+LightAttackCancelFractionA,0.62
+LightAttackHitStartFractionB,0.30
+LightAttackHitEndFractionB,0.55
+LightAttackCancelFractionB,0.64
+LightAttackHitStartFractionC,0.34
+LightAttackHitEndFractionC,0.60
+LightAttackCancelFractionC,0.68
+DodgeStaminaCost,20
+DodgeDistanceCm,360
+DodgeDurationSeconds,0.38
+DodgeIFramesStartSeconds,0.04
+DodgeIFramesEndSeconds,0.30
+InputBufferSeconds,0.35
+HealingCharges,3
+HealingAmount,45
+HealingApplyTimeSeconds,0.75
+HealingDurationSeconds,1.133333
+HitStunSeconds,0.80
+LockOnRangeCm,1800
+LockOnBreakRangeCm,2200
+TrainingDummyHealth,240
